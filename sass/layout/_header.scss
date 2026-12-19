@@ -7,16 +7,16 @@
 @use "../abstracts/mixins" as *;
 
 .header {
-  height: 85vh; // ارتفاع رزرو برای مرورگرهای فاقد پشتیبانی از clip-path
+  height: 85vh;
   background-image:
     linear-gradient(
       to right bottom,
-      rgba($color-primary-light, 0.8),
+      rgba($color-primary-light, 0.75),
       rgba($color-primary-dark, 0.8)
     ),
     url(../img/hero-naji.png);
   background-size: cover;
-  background-position: top;
+  background-position: 85% center; // در دسکتاپ فوکوس می‌ره روی ماشین و ساختمان
   position: relative;
 
   // بهینه‌سازی کیفیت برای نمایشگرهای با تراکم پیکسلی بالا (رتینا)
@@ -25,10 +25,10 @@
     background-image:
       linear-gradient(
         to right bottom,
-        rgba($color-primary-light, 0.8),
+        rgba($color-primary-light, 0.75),
         rgba($color-primary-dark, 0.8)
       ),
-      url(../img/hero13.webp); // در صورت وجود نسخه با کیفیت‌تر hero-2x.webp جایگزین می‌شود
+      url(../img/hero-naji.png);
   }
 
   // ------------------------------------------------------------------------
@@ -43,11 +43,29 @@
   @include respond(tab-port) {
     -webkit-clip-path: polygon(0 0, 100% 0, 100% 82vh, 0 100%);
     clip-path: polygon(0 0, 100% 0, 100% 82vh, 0 100%);
+    // گرادیانت شفاف‌تر تا تصویر در تبلت گم نشود
+    background-image:
+      linear-gradient(
+        to right bottom,
+        rgba($color-primary-light, 0.65),
+        rgba($color-primary-dark, 0.7)
+      ),
+      url(../img/hero-naji.png);
+    background-position: 80% center; // کادر تبلت روی بخش خودرو متمرکز می‌شود
   }
 
   @include respond(phone) {
     -webkit-clip-path: polygon(0 0, 100% 0, 100% 86vh, 0 100%);
     clip-path: polygon(0 0, 100% 0, 100% 86vh, 0 100%);
+    // در موبایل کادر باریک است؛ تمرکز روی بخش پایینی و ماشین
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba($color-primary-light, 0.6),
+        rgba($color-primary-dark, 0.75)
+      ),
+      url(../img/hero-naji.png);
+    background-position: 85% bottom;
   }
 
   // ------------------------------------------------------------------------
